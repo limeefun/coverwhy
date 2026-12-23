@@ -1,0 +1,30 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - name: Compare with the Go toolchain
+        run: |
+          set -eu
+          mkdir sample
+          cd sample
+          go mod init example.org/sample
+          echo 'package sample
+          func A() int { return 1 }
+          func B() int { return 2 }' > sample.go
+          echo 'package sample
+          import "testing"
+          func TestA(t *testing.T) { A() }' > sample_test.go
+          go test -coverprofile=base.out .
+          echo 'func TestB(t *testing.T) { B() }' >> sample_test.go
+          go test -coverprofile=head.out .
+          go tool cover -func=head.out
+          python3 ../coverwhy.py base.out head.out --json > report.json
+          python3 -c 'import json; r=json.load(open("report.json")); assert r["before"]==[1,2] and r["after"]==[2,2] and r["delta_pp"]==50'
