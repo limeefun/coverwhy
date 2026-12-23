@@ -6,7 +6,12 @@ CoverWhy compares two Go text coverage profiles offline, ranks files by their
 contribution to the overall change, and warns when the file lists differ.
 Python 3.9+ with no third-party dependencies. No source checkout required.
 
+[Download v0.1.0](https://github.com/shoubhitroy-create/coverwhy/archive/refs/tags/v0.1.0.zip) · [See the tests](https://github.com/shoubhitroy-create/coverwhy/actions/workflows/tests.yml) · [First contribution](https://github.com/shoubhitroy-create/coverwhy/issues/1)
+
 ## Try it
+
+Extract the ZIP and open a terminal in the folder containing `coverwhy.py`.
+On Windows you can replace `python` with `py`. On macOS or Linux use `python3` if needed.
 
     python coverwhy.py examples/base.out examples/head.out
 
@@ -47,6 +52,14 @@ paths. Different blocks can have identical totals. An unchanged file list
 does not guarantee equivalent builds. Use profiles from a single revision
 per side. Exact duplicate ranges count once if any execution hit them.
 Supports set, count and atomic modes. Empty measurements are rejected.
+
+## Can you reproduce a misleading coverage change?
+
+Try the same two revisions with and without a package filter. Did a package
+drop out, or did the tests reach more code? [Share a small example](https://github.com/shoubhitroy-create/coverwhy/issues/new)
+with the Go version, command, expected change and actual output. Replace
+private paths and project names with placeholders before posting. No full
+coverage report is needed.
 
 ## Contribute
 
